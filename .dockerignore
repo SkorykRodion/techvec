@@ -1,0 +1,12 @@
+# only pyproject.toml, uv.lock, src/, the UI examples with their saved results, the service config and the three
+# weight files go into the image
+*
+!pyproject.toml
+!uv.lock
+!src/
+!examples/
+!configs/service.yaml
+!weights/techvec/udf.pth
+!weights/techvec/udf_text.pth
+!weights/deepsketch/ndc_light.pth
+**/__pycache__

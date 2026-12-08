@@ -1,0 +1,61 @@
+# Baseline: upstream udf_light validated on test set v1 (lr 0, one epoch). scripts/train.sh
+# Run: models/D2026-10-11T10-59-22-baseline_full
+name: baseline_full
+data:
+  train: data/abc_ds
+  val: data/abc_ds_test
+  patch: 128
+  batch: 4
+  workers: 4
+epochs: 1
+init: weights/deepsketch/udf_light.pth
+resume: null
+model:
+  up_scale: true
+  hourglass_input_channels: 64
+  hourglass_channels: 96
+  downsample_depth: 3
+  cardinality: true
+  backbone: ResNet
+  width: 8
+  text_head: false
+  dist_clip: 4.5
+  dist_pt: 6.0
+lr: 0.0
+text_lr: 0.001
+bn_eval: true
+seed: null
+dist_mode: l1
+text_w: 0.1
+text_crop_head_only: false
+val:
+  every: 1
+  repeat: 2
+  max_images: 300
+  seed: 0
+  workers: 2
+augment:
+  p_transpose: 0.5
+  p_flip: 0.5
+  p_rotate: 0.5
+  max_angle: 30
+  p_junction_crop: 0.8
+  p_text_crop: 0.0
+  background: true
+  p_background: 0.95
+  tone_min: 50
+  tone_max: 209
+  paper_max: 245
+  texture_sigma: [1, 5]
+  turbulence: [5, 10]
+  jpeg: true
+  p_jpeg: 0.98
+  jpeg_quality: [35, 95]
+  pixel_jitter: false
+  p_autocontrast: 0.5
+  max_brightness: 0.15
+log:
+  tensorboard: false
+  wandb: false
+  wandb_entity: null
+  wandb_project: Deep Sketch Vectorization

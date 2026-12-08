@@ -1,0 +1,20 @@
+# Dataset «з текстом» (v3): 1500 ABC models (the first 800 are those of abc_ds), dimensions, text, hatching and title
+# blocks on 80 % of the views, centre lines on half, margins up to 20 % for the dimensions, lines up to 10 px.
+seed: 0
+views_dir: data/abc_views
+splits: {train: data/abc_ds_v3, test: data/abc_ds_v3_test}
+cad:
+  step_dir: data/abc_raw/step
+  limit: 1500
+  edges: [6, 250]
+compose:
+  size: [384, 640]
+  margin: [0.05, 0.2]
+  max_hidden: 250
+  centre_p: 0.5
+  annotate_p: 0.8
+raster:
+  variants:
+    - &style {width: [1.0, 10.0]}
+    - *style
+    - *style

@@ -1,0 +1,7 @@
+# Dataset «випадковий» (v2): the drawings of abc_ds, new rasters: each of three variants draws its own thickness
+# regime (uniform / structured / random, 1..7 px) and quality (clean / scan).
+seed: 0
+splits: {train: data/abc_ds_v2, test: data/abc_ds_v2_test}
+raster:
+  labels_from: {train: data/abc_ds, test: data/abc_ds_test}
+  variants: [{}, {}, {}]             # StyleConfig defaults

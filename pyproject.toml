@@ -1,0 +1,76 @@
+[project]
+name = "techvec"
+version = "0.1.0"
+description = "Vectorization of raster technical drawings: DeepSketch-based line extraction + geometric primitive fitting"
+requires-python = ">=3.11,<3.12"
+# shared by both environments; anything numpy-version-specific goes into a group
+dependencies = [
+    "numpy",
+    "pillow>=12.3,<13",         # pinned to the pre-refactor version; upgrade separately (affects rasterization)
+    "scipy",
+    "tqdm",
+    "pebble>=5.2.3",
+    "ezdxf",
+    "pyyaml>=6",
+]
+
+[project.scripts]
+techvec = "techvec.cli:main"
+
+[dependency-groups]
+# neural network, training targets, inference, fitting, evaluation
+ml = [
+    "numpy>=1.26,<2",            # edge_distance_aabb / aabbtree wheels are built against numpy 1
+    "torch>=2.4",
+    "torchvision>=0.19",
+    "opencv-python<4.11",
+    "svgpathtools",
+    "scikit-learn",
+    "scikit-image",
+    "matplotlib",
+    "aabbtree",
+    "edge_distance_aabb",
+    "wandb>=0.30.0",
+    "tensorboard>=2.22.0",
+]
+# synthetic data from CAD (OpenCascade needs numpy 2)
+datagen = [
+    "numpy>=2.4.6",
+    "cadquery-ocp>=8.0.1.1.0",
+]
+# web service: REST API + web UI (techvec serve, Dockerfile)
+service = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "python-multipart",
+    "gradio>=6",
+    "httpx",
+]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.uv]
+default-groups = ["ml", "service", "dev"]
+conflicts = [[{ group = "ml" }, { group = "datagen" }]]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu124" }]
+torchvision = [{ index = "pytorch-cu124" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[build-system]
+requires = ["uv_build>=0.8,<0.12"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 120
+src = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

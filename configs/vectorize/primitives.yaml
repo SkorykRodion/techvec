@@ -1,0 +1,45 @@
+# Image -> primitives (lines, arcs, Bezier; level 1). Networks as in lines.yaml. Level 2 and line types:
+#   --set level2={} --set linetypes=true
+inference:
+  udf: weights/deepsketch/udf_light.pth
+  ndc: weights/deepsketch/ndc_light.pth
+  text_udf: null
+  device: cuda
+  resize_to: 1024
+  tile: -1
+  tile_margin: 64
+  refine_edges: true
+  rdp: true
+  rdp_eps: 0.4
+  down_rate: 8
+  skip_len: 4
+  usm_thr: 0.5
+  text: none
+  text_thr: 0.5
+  stroke_seed: 0
+fit:
+  tol: 1.25
+  sigma: 0.5
+  step: 1.0
+  min_len: 3.0
+  node_eps: 1.5
+  corner_w: 4.0
+  corner_deg: 50.0
+  corner_ratio: 2.5
+  double: true
+  dup_sep: 10.0
+  dark_frac: 0.85
+  ink_thr: 128
+  merge: true
+  relax: 8.0
+  snap_deg: 2.0
+  snap_move: 1.5
+  select: bic
+level2: null
+linetypes: false
+outputs:
+  lines: false
+  dxf: false
+  dxf_scale: 1.0
+  dxf_bezier: spline
+  debug: false

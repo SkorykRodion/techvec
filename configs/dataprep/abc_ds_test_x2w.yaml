@@ -1,0 +1,9 @@
+# As abc_ds_test_x2, but only the coordinates grow: widths, dashes and blur stay in px (the same pen on a 2x larger
+# sheet; scripts/experiments/tiling.sh widths).
+seed: 0
+splits: {test: data/abc_ds_test_x2w}
+raster:
+  labels_from: {test: data/abc_ds_test}
+  scale: 2
+  keep_widths: true
+  variants: [{}, {}, {}]

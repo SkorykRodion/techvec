@@ -1,0 +1,23 @@
+# The networks only: image -> strokes (polylines). The settings of every run in the thesis
+# (`predict --refine --rdp --resize_to 1024 --no_vis --seed 0`); models and data come with --set / arguments:
+#   techvec run configs/vectorize/lines.yaml --data data/abc_ds_test --exp light_v2 --set inference.udf=<S1>
+inference:
+  udf: weights/deepsketch/udf_light.pth
+  ndc: weights/deepsketch/ndc_light.pth
+  text_udf: null
+  device: cuda
+  resize_to: 1024
+  tile: -1
+  tile_margin: 64
+  refine_edges: true
+  rdp: true
+  rdp_eps: 0.4
+  down_rate: 8
+  skip_len: 4
+  usm_thr: 0.5
+  text: none
+  text_thr: 0.5
+  stroke_seed: 0
+fit: null
+outputs:
+  debug: false

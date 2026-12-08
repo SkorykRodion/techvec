@@ -1,0 +1,12 @@
+# Regression stage "train": two tiny seeded epochs fine-tuning udf_light, settings as configs/train/abc_v2.yaml.
+# The harness sets data.train / data.val (a copy of the frozen targets) and init (absolute path).
+name: smoke
+data: {train: ds, val: ds, patch: 128, batch: 2, workers: 0}
+epochs: 2
+init: weights/deepsketch/udf_light.pth
+lr: 1.0e-05
+bn_eval: true
+seed: 0
+dist_mode: l1
+val: {every: 1, repeat: 1, max_images: 2, seed: 0, workers: 0}
+augment: {background: true, jpeg: true}

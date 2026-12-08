@@ -1,0 +1,7 @@
+# Test set with very thick lines (8..10 px): the first 50 drawings of abc_ds_test, one raster (scripts/experiments/thick.sh).
+seed: 0
+splits: {test: data/abc_ds_thick_test}
+raster:
+  labels_from: {test: data/abc_ds_test}
+  limit: 50
+  variants: [{width: [8.0, 10.0], scan: {p: 0.3}}]

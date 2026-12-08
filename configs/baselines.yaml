@@ -1,0 +1,10 @@
+# Classical methods for comparison (techvec baselines); a method runs when its section is not null.
+# The thesis runs use thr 0.45 and 0.75 (--set thr=0.75): the Inkscape default 0.45 loses the light-grey line
+# style 3 of the v1 test set.
+thr: 0.45            # ink = darker than thr x 255
+resize_to: 0         # long side at most this (0 = keep); real drawings: 1024, as the networks
+potrace:
+  turdsize: 2        # drop specks smaller than this, px
+skeleton:
+  eps: 1.0           # RDP tolerance, px
+  min_len: 3.0       # drop branches shorter than this, px

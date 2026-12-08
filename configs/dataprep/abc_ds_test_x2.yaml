@@ -1,0 +1,8 @@
+# abc_ds_v2_test drawn 2x larger: same seed and styles, so the same widths, dashes and scan, rendered 2x
+# (scripts/experiments/tiling.sh). svg/ and gt/ stay at 1x: `techvec eval` maps predictions by viewBox.
+seed: 0
+splits: {test: data/abc_ds_test_x2}
+raster:
+  labels_from: {test: data/abc_ds_test}
+  scale: 2
+  variants: [{}, {}, {}]

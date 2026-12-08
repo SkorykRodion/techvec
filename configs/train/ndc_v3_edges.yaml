@@ -1,0 +1,52 @@
+# ndc_v3, point positions distilled from upstream ndc_light (edge flags from our targets)
+# Run: models/D2026-11-19T15-34-00-ndc_v3_edges
+name: ndc_v3_edges
+data:
+  train: data/abc_ds_v3
+  val: null
+  patch: 128
+  batch: 4
+  workers: 4
+epochs: 8
+udf: models/D2026-11-18T12-32-39-v3_text/best_val_udf.pth
+init: weights/deepsketch/ndc_light.pth
+lr: 1.0e-05
+bn_eval: true
+seed: 0
+amp: true
+p_gt: 0.0
+keypt_w: 0.5
+keypt_teacher: weights/deepsketch/ndc_light.pth
+text_mask: false
+val_first: true
+val:
+  every: 1
+  repeat: 2
+  max_images: 300
+  seed: 0
+  workers: 2
+augment:
+  p_transpose: 0.5
+  p_flip: 0.5
+  p_rotate: 0.5
+  max_angle: 30
+  p_junction_crop: 0.8
+  p_text_crop: 0.3
+  background: true
+  p_background: 0.95
+  tone_min: 50
+  tone_max: 209
+  paper_max: 245
+  texture_sigma: [1, 5]
+  turbulence: [5, 10]
+  jpeg: true
+  p_jpeg: 0.98
+  jpeg_quality: [35, 95]
+  pixel_jitter: false
+  p_autocontrast: 0.5
+  max_brightness: 0.15
+log:
+  tensorboard: false
+  wandb: false
+  wandb_entity: null
+  wandb_project: Deep Sketch Vectorization

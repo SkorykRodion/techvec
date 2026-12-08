@@ -1,0 +1,18 @@
+# Dataset «фіксований» (v1): 800 ABC models, three fixed raster styles.
+# The datasets on disk were made by the old `techvec render --raster v1`; this config describes the same recipe
+# with the current steps (same views and geometry choices, other random draws).
+seed: 0
+views_dir: data/abc_views
+splits: {train: data/abc_ds, test: data/abc_ds_test}
+cad:
+  step_dir: data/abc_raw/step
+  limit: 800
+  edges: [6, 250]
+compose:
+  size: [384, 640]
+  max_hidden: 250
+raster:
+  variants:                          # the three fixed brushes; density_k large: no width cap, as in v1
+    - {regimes: {uniform: 1}, width: [1.0, 1.6], density_k: 1000, scan: {p: 0}}   # 1: thin clean lines
+    - {regimes: {uniform: 1}, width: [2.2, 3.4], density_k: 1000, scan: {p: 0}}   # 2: thick outline (ISO)
+    - {regimes: {uniform: 1}, width: [1.3, 2.8], density_k: 1000, scan: {p: 1}}   # 3: scan
